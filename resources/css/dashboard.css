@@ -1,0 +1,15 @@
+@import './partials/base.css';
+@import './partials/layout.css';
+@import './partials/components.css';
+@import './partials/ringkasan.css';
+@import './partials/profile.css';
+@import './partials/notifikasi.css';
+@import './partials/tabel-data.css';
+@import './partials/konfirmasi.css';
+@import './partials/konfirmasi-logout.css';
+@import './partials/laporan.css';
+@import './partials/akun.css';
+@import './partials/tema.css';
+@import './partials/toggle-tema.css';
+@import './partials/mode-gelap.css';
+@import './partials/animasi.css';

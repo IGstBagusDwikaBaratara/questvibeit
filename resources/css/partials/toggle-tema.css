@@ -1,0 +1,116 @@
+/* ============================================
+   TOGGLE TEMA: saklar matahari / bulan
+   ============================================ */
+
+/* Posisi: pojok kanan, tepat di bawah bilah atas (di bawah ikon profil) */
+.main {
+    position: relative;
+}
+
+.tema-slot {
+    position: absolute;
+    top: 64px;
+    right: 28px;
+    z-index: 5;
+}
+
+.tema-toggle {
+    /* warna mode terang */
+    --tt-ikon: #b4b8c6;
+    --tt-ikon-aktif: #7d8397;
+    --tt-track: #e6e8ef;
+    --tt-track-dalam: inset 5px 5px 10px #c3c7d4, inset -5px -5px 10px #ffffff;
+    --tt-knob: #f6f7fb;
+    --tt-knob-bayangan: 3px 4px 8px rgba(120, 126, 150, .45), -2px -2px 6px rgba(255, 255, 255, .9);
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* warna mode gelap */
+html[data-theme="dark"] .tema-toggle {
+    --tt-ikon: #6e7588;
+    --tt-ikon-aktif: #aeb4c6;
+    --tt-track: #262b3b;
+    --tt-track-dalam: inset 5px 5px 10px #171a25, inset -4px -4px 8px #353c52;
+    --tt-knob: #858b9f;
+    --tt-knob-bayangan: 3px 4px 8px rgba(0, 0, 0, .5), -1px -1px 4px rgba(255, 255, 255, .08);
+}
+
+/* Ikon matahari dan bulan (bisa diklik juga) */
+.tema-toggle__ikon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--tt-ikon);
+    cursor: pointer;
+    transition: color .25s ease;
+}
+
+.tema-toggle__ikon[ aria-pressed="true"] {
+    color: var(--tt-ikon-aktif);
+}
+
+.tema-toggle__ikon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Jalur saklar (cekung) */
+.tema-toggle__track {
+    position: relative;
+    flex: none;
+    width: 76px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--tt-track);
+    box-shadow: var(--tt-track-dalam);
+    cursor: pointer;
+    transition: background-color .3s ease, box-shadow .3s ease;
+}
+
+/* Bulatan yang bergeser (timbul) */
+.tema-toggle__knob {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--tt-knob);
+    box-shadow: var(--tt-knob-bayangan);
+    transition: transform .3s cubic-bezier(.4, 0, .2, 1), background-color .3s ease, box-shadow .3s ease;
+}
+
+.tema-toggle__track[aria-checked="true"] .tema-toggle__knob {
+    transform: translateX(38px);
+}
+
+/* Layar kecil: sedikit lebih rapat ke pojok */
+@media (max-width: 600px) {
+    .tema-slot {
+        right: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tema-toggle__ikon,
+    .tema-toggle__track,
+    .tema-toggle__knob {
+        transition: none;
+    }
+}

@@ -1,0 +1,42 @@
+/* ============================================
+   BASE: variabel warna, reset, dan aturan umum
+   ============================================ */
+:root {
+    --teal-side: #3fa7ab;   /* menu samping */
+    --topbar-bg: #d9d9d9;   /* bilah abu-abu di atas */
+    --blue-btn: #2b6a99;    /* tombol utama */
+    --blue-link: #1e88e5;   /* tautan */
+    --line: #9a9a9a;        /* garis tepi kartu dan input */
+    --danger: #a30000;      /* tombol Logout */
+    --danger-text: #c62828; /* pesan error dan tombol hapus */
+    --sidebar-w: 230px;     /* lebar menu samping */
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: #111;
+    background: #fff;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* Garis biru saat elemen dipilih dengan keyboard (aksesibilitas) */
+:focus-visible { outline: 3px solid #1e88e5; outline-offset: 2px; }
+
+/* Elemen dengan atribut hidden selalu tersembunyi, walaupun punya aturan display lain */
+[hidden] { display: none !important; }
+
+/* Sembunyi secara visual tapi tetap terbaca pembaca layar dan bisa dijangkau keyboard */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}

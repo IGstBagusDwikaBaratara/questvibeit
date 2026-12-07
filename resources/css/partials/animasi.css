@@ -1,0 +1,547 @@
+/* Animasi global: dimuat paling akhir */
+
+@keyframes masuk-naik {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes masuk-pudar {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* 1. Isi halaman muncul pelan, kartu-kartu muncul bergantian */
+    .content,
+    .bar-content {
+        animation: masuk-pudar .5s ease backwards;
+    }
+
+    .stat,
+    .name-card,
+    .panel,
+    .table-card,
+    .notif-item,
+    .notice {
+        animation: masuk-naik .5s ease .1s backwards;
+    }
+
+    :is(.stat, .name-card, .panel, .notif-item):nth-child(2) {
+        animation-delay: .17s;
+    }
+
+    :is(.stat, .name-card, .panel, .notif-item):nth-child(3) {
+        animation-delay: .24s;
+    }
+
+    :is(.stat, .name-card, .panel, .notif-item):nth-child(4) {
+        animation-delay: .31s;
+    }
+
+    :is(.stat, .name-card, .panel, .notif-item):nth-child(5) {
+        animation-delay: .38s;
+    }
+
+    :is(.stat, .name-card, .panel, .notif-item):nth-child(n+6) {
+        animation-delay: .45s;
+    }
+
+    /* 2. Kartu terangkat sedikit saat disorot */
+    .stat,
+    .name-card,
+    .panel {
+        transition: transform .2s ease, box-shadow .2s ease, background-color .25s ease,
+            border-color .2s ease, color .25s ease;
+    }
+
+    a.name-card:hover,
+    .stat:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, .18);
+    }
+
+    /* 3. Tombol: naik sedikit saat disorot, mengecil sedikit saat ditekan */
+    .btn-add,
+    .btn-save,
+    .btn-cancel,
+    .btn-dl,
+    .btn-danger-sq,
+    .guide-btn {
+        transition: background-color .2s ease, transform .15s ease, box-shadow .2s ease;
+    }
+
+    .btn-add:hover,
+    .btn-save:hover,
+    .btn-cancel:hover,
+    .btn-dl:hover,
+    .btn-danger-sq:hover {
+        transform: translateY(-1px);
+    }
+
+    .btn-add:active,
+    .btn-save:active,
+    .btn-cancel:active,
+    .btn-dl:active,
+    .btn-danger-sq:active {
+        transform: scale(.96);
+    }
+
+    /* 4. Ikon kecil dan menu samping */
+    .icon-btn,
+    .icon-mini,
+    .act {
+        transition: background-color .2s ease, transform .15s ease;
+    }
+
+    .icon-btn:active,
+    .icon-mini:active,
+    .act:active {
+        transform: scale(.9);
+    }
+
+    .menu__item {
+        transition: background-color .2s ease, transform .2s ease;
+    }
+
+    .menu__item:hover {
+        transform: translateX(4px);
+    }
+
+    /* 5. Baris tabel menyala saat disorot */
+    .tbl tbody tr,
+    .akun-tbl tbody tr {
+        transition: background-color .15s ease;
+    }
+
+    .tbl tbody tr:hover,
+    .akun-tbl tbody tr:hover {
+        background: rgba(20, 184, 166, .08);
+    }
+}
+
+/* 6. Perpindahan antarhalaman: memudar halus, menu samping dan bilah atas tetap di tempat */
+@view-transition {
+    navigation: auto;
+}
+
+.sidebar {
+    view-transition-name: sidebar;
+}
+
+.topbar {
+    view-transition-name: topbar;
+}
+
+::view-transition-group(root) {
+    animation-duration: .3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+/* ============ Kotak konfirmasi (hapus dan logout): muncul dan hilang halus ============ */
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Layar penuh memudar masuk/keluar. "display" dan "overlay" ikut dianimasikan
+       supaya animasi keluar sempat jalan sebelum dialog benar-benar tertutup. */
+    .konfirmasi,
+    .logout-dlg {
+        opacity: 0;
+        transition: opacity .25s ease, display .25s allow-discrete, overlay .25s allow-discrete;
+    }
+
+    .konfirmasi[open],
+    .logout-dlg[open] {
+        opacity: 1;
+    }
+
+    .konfirmasi::backdrop,
+    .logout-dlg::backdrop {
+        opacity: 0;
+        transition: opacity .25s ease, display .25s allow-discrete, overlay .25s allow-discrete;
+    }
+
+    .konfirmasi[open]::backdrop,
+    .logout-dlg[open]::backdrop {
+        opacity: 1;
+    }
+
+    /* Kotak tulisan membesar sedikit dengan efek membal halus */
+    .konfirmasi__box,
+    .logout-dlg__box {
+        opacity: 0;
+        transform: translateY(14px) scale(.92);
+        transition: opacity .25s ease, transform .35s cubic-bezier(.2, .9, .3, 1.2);
+    }
+
+    [open]>.konfirmasi__box,
+    [open]>.logout-dlg__box {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Keadaan awal saat dialog baru dibuka */
+    @starting-style {
+
+        .konfirmasi[open],
+        .logout-dlg[open] {
+            opacity: 0;
+        }
+
+        .konfirmasi[open]::backdrop,
+        .logout-dlg[open]::backdrop {
+            opacity: 0;
+        }
+
+        [open]>.konfirmasi__box,
+        [open]>.logout-dlg__box {
+            opacity: 0;
+            transform: translateY(14px) scale(.92);
+        }
+    }
+
+    .konfirmasi__btn,
+    .logout-dlg__btn {
+        transition: background-color .2s ease, transform .15s ease;
+    }
+
+    .konfirmasi__btn:hover,
+    .logout-dlg__btn:hover {
+        transform: scale(1.06);
+    }
+
+    .konfirmasi__btn:active,
+    .logout-dlg__btn:active {
+        transform: scale(.95);
+    }
+}
+
+/* ============ Lonceng notifikasi ============ */
+@keyframes lonceng {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    10% {
+        transform: rotate(16deg);
+    }
+
+    20% {
+        transform: rotate(-14deg);
+    }
+
+    30% {
+        transform: rotate(11deg);
+    }
+
+    40% {
+        transform: rotate(-9deg);
+    }
+
+    50% {
+        transform: rotate(6deg);
+    }
+
+    60% {
+        transform: rotate(-3deg);
+    }
+
+    70% {
+        transform: rotate(0);
+    }
+}
+
+@keyframes denyut {
+    0% {
+        box-shadow: 0 0 0 0 rgba(211, 47, 47, .55);
+    }
+
+    70%,
+    100% {
+        box-shadow: 0 0 0 8px rgba(211, 47, 47, 0);
+    }
+}
+
+@keyframes badge-masuk {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .icon-btn--bell svg {
+        transform-origin: 50% 10%;
+    }
+
+    /* Ada notifikasi belum dibaca: lonceng berayun 2 kali saat halaman dibuka, lencana berdenyut */
+    .icon-btn--bell:has(.badge) svg {
+        animation: lonceng 1.1s ease .5s 2;
+    }
+
+    .badge {
+        animation: badge-masuk .4s cubic-bezier(.2, .9, .3, 1.4) backwards, denyut 2.2s ease-out 1s infinite;
+    }
+
+    /* Disorot: lonceng berayun sekali */
+    .icon-btn--bell:hover svg {
+        animation: lonceng .9s ease;
+    }
+
+    /* Notifikasi baru di halaman notifikasi menyala sebentar */
+    @keyframes sorot-baru {
+        from {
+            box-shadow: 0 0 0 3px rgba(45, 212, 191, .7);
+        }
+
+        to {
+            box-shadow: 0 0 0 0 rgba(45, 212, 191, 0);
+        }
+    }
+
+    .notif-item.is-new {
+        animation: masuk-naik .45s ease backwards, sorot-baru 1.6s ease .4s 1 backwards;
+    }
+}
+
+/* ============ Bilah loading dan tombol berputar ============ */
+.loading-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #14b8a6, #2dd4bf);
+    box-shadow: 0 0 8px rgba(20, 184, 166, .6);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-bar.is-jalan {
+    opacity: 1;
+    animation: bar-jalan 8s cubic-bezier(.05, .7, .2, 1) forwards;
+}
+
+@keyframes bar-jalan {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 92%;
+    }
+}
+
+@keyframes putar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.is-loading {
+    pointer-events: none;
+    opacity: .8;
+}
+
+.btn-save.is-loading::after,
+.btn-add.is-loading::after,
+.btn-cancel.is-loading::after {
+    content: "";
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    margin-left: 8px;
+    vertical-align: -2px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: putar .6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-bar.is-jalan {
+        animation: none;
+        width: 92%;
+    }
+
+    .btn-save.is-loading::after,
+    .btn-add.is-loading::after,
+    .btn-cancel.is-loading::after {
+        animation: none;
+    }
+}
+
+/* ============ Halaman Petunjuk ============ */
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Kotak besar muncul naik, judul memudar menyusul */
+    .sheet {
+        animation: masuk-naik .5s ease backwards;
+    }
+
+    .sheet__title {
+        animation: masuk-pudar .6s ease .15s backwards;
+    }
+
+    /* Enam tombol muncul bergantian */
+    .guide-btn {
+        animation: masuk-naik .45s ease backwards;
+    }
+
+    .guide-btn:nth-child(1) {
+        animation-delay: .15s;
+    }
+
+    .guide-btn:nth-child(2) {
+        animation-delay: .22s;
+    }
+
+    .guide-btn:nth-child(3) {
+        animation-delay: .29s;
+    }
+
+    .guide-btn:nth-child(4) {
+        animation-delay: .36s;
+    }
+
+    .guide-btn:nth-child(5) {
+        animation-delay: .43s;
+    }
+
+    .guide-btn:nth-child(6) {
+        animation-delay: .5s;
+    }
+
+    .guide-note {
+        animation: masuk-pudar .6s ease .6s backwards;
+    }
+
+    /* Tombol: naik sedikit saat disorot, membesar sedikit saat terpilih */
+    .guide-btn {
+        transition: background-color .2s ease, border-color .2s ease,
+            transform .25s cubic-bezier(.2, .9, .3, 1.3), box-shadow .2s ease;
+    }
+
+    .guide-btn:not([aria-pressed="true"]):hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, .15);
+    }
+
+    .guide-btn:active {
+        transform: scale(.97);
+    }
+
+    .guide-btn[aria-pressed="true"] {
+        transform: scale(1.04);
+        box-shadow: 0 6px 16px rgba(20, 184, 166, .35);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Foto atau ikon profil membesar sedikit saat disorot */
+    .icon-btn--avatar svg,
+    .topbar__photo {
+        transition: transform .25s cubic-bezier(.2, .9, .3, 1.3), box-shadow .25s ease;
+    }
+
+    .icon-btn--avatar:hover svg,
+    .icon-btn--avatar:hover .topbar__photo {
+        transform: scale(1.1);
+    }
+
+    .icon-btn--avatar:hover .topbar__photo {
+        box-shadow: 0 0 0 3px rgba(20, 184, 166, .35);
+    }
+}
+
+/* ============ Cahaya tombol saat disorot atau difokus (Tab di keyboard) ============ */
+
+/* Warna cahaya tiap jenis tombol */
+.btn-add,
+.btn-save,
+.btn-cancel,
+.btn-dl,
+.btn-danger-sq,
+.guide-btn {
+    --cahaya: rgba(45, 212, 191, .5);
+}
+
+.btn-add {
+    --cahaya: rgba(234, 88, 12, .55);
+}
+
+.btn-save {
+    --cahaya: rgba(22, 163, 74, .55);
+}
+
+.btn-cancel,
+.btn-danger-sq,
+.btn-dl--pdf {
+    --cahaya: rgba(229, 57, 53, .55);
+}
+
+.btn-dl--csv {
+    --cahaya: rgba(31, 138, 63, .55);
+}
+
+.btn-add:hover,
+.btn-add:focus-visible,
+.btn-save:hover,
+.btn-save:focus-visible,
+.btn-cancel:hover,
+.btn-cancel:focus-visible,
+.btn-dl:hover,
+.btn-dl:focus-visible,
+.btn-danger-sq:hover,
+.btn-danger-sq:focus-visible,
+.guide-btn:hover,
+.guide-btn:focus-visible {
+    box-shadow: 0 6px 18px var(--cahaya);
+}
+
+/* Cahaya menyala dan padam secara halus */
+@media (prefers-reduced-motion: no-preference) {
+
+    .btn-add,
+    .btn-save,
+    .btn-cancel,
+    .btn-dl,
+    .btn-danger-sq,
+    .guide-btn {
+        transition: background-color .2s ease, border-color .2s ease,
+            transform .15s ease, box-shadow .3s ease;
+    }
+}
+
+/* Isi saklar (Data Aktivitas | Data Kendala) memudar masuk saat ditampilkan */
+@media (prefers-reduced-motion: no-preference) {
+    [data-panel] {
+        animation: masuk-pudar .35s ease;
+    }
+}

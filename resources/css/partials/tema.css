@@ -1,0 +1,611 @@
+/* TEMA TROPIS: dimuat paling akhir, menimpa warna lama */
+:root {
+    --teal-side: #2dd4bf;
+    --topbar-bg: #cdf3ee;
+    --primary: #c2410c;
+    --primary-hover: #9a3412;
+    --blue-btn: var(--primary);
+    --blue-link: #2563eb;
+}
+
+body {
+    background: #f2fbf9;
+}
+
+/* Sidebar dan bilah atas */
+.sidebar {
+    background: linear-gradient(180deg, #2dd4bf 0%, #14b8a6 100%);
+}
+
+.menu__item.is-active {
+    background: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+}
+
+/* Logout tanpa latar putih: transparan, hanya terang tipis saat kursor di atasnya */
+.menu__item--logout,
+.menu__item--logout:hover {
+    color: #f00c0c;
+}
+
+.menu__item--logout {
+    background: transparent;
+    box-shadow: none;
+}
+
+.menu__item--logout:hover {
+    background: rgba(255, 255, 255, .25);
+}
+
+.topbar,
+.gbar,
+.notif-bar {
+    background: var(--topbar-bg);
+    border-bottom-color: rgba(15, 118, 110, .2);
+}
+
+/* Tombol dan isian */
+.btn-add:hover,
+.btn-save:hover {
+    background: var(--primary-hover);
+}
+
+.input:focus,
+.search:focus-within {
+    border-color: #0d9488;
+}
+
+/* Kartu: bayangan kehijauan */
+.panel,
+.name-card,
+.sheet,
+.table-card {
+    box-shadow: 0 2px 8px rgba(15, 118, 110, .15);
+}
+
+/* Kartu angka: garis aksen di atas dan ikon berwarna */
+.stat {
+    box-shadow: 0 2px 6px rgba(15, 118, 110, .18), inset 0 4px 0 var(--aksen, transparent);
+
+}
+
+.stat svg {
+    fill: var(--aksen, #111);
+}
+
+.stats .stat:nth-child(1),
+.lap-stats .stat:nth-child(1) {
+    --aksen: #0d9488;
+}
+
+.stats .stat:nth-child(2) {
+    --aksen: #7c3aed;
+}
+
+.stats .stat:nth-child(3),
+.lap-stats .stat:nth-child(2) {
+    --aksen: #16a34a;
+}
+
+.stats .stat:nth-child(4),
+.lap-stats .stat:nth-child(3) {
+    --aksen: #ea580c;
+}
+
+/* Tabel dan diagram */
+.tbl th,
+.akun-tbl th {
+    background: #e9f7f5;
+}
+
+.bars__track {
+    background: #e0f5f2;
+}
+
+.bars__fill {
+    background: #14b8a6;
+}
+
+.bars__row--aktif {
+    background: #e8faf7;
+}
+
+.bars__row--aktif .bars__fill {
+    background: #0f766e;
+}
+
+/* ===== HOVER TOMBOL: berubah saat kursor di atasnya, kembali normal saat kursor keluar ===== */
+
+/* Transisi halus untuk semua tombol dan elemen yang bisa diklik */
+button,
+.btn-add,
+.btn-dl,
+.menu__item,
+.icon-btn,
+.icon-mini,
+.act,
+.guide-btn,
+.back-btn,
+.name-card,
+.sheet-bar__add,
+.panel__link {
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease,
+        box-shadow .18s ease, transform .18s ease;
+}
+
+/* Hanya di perangkat yang punya kursor (di HP, hover tidak "menempel" setelah disentuh) */
+@media (hover: hover) {
+
+    /* Tombol utama: oranye lebih gelap, sedikit terangkat */
+    .btn-add:hover,
+    .btn-save:hover {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(194, 65, 12, .3);
+
+        .panel__link:hover {
+            color: #1d4ed8;
+        }
+    }
+
+    /* Tombol hapus merah dan tombol unduh */
+    .btn-danger-sq:hover {
+        background: #8d0909;
+        transform: translateY(-1px);
+    }
+
+    .btn-dl:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, .2);
+    }
+
+    /* Menu samping */
+    .menu__item:hover {
+        background: rgba(255, 255, 255, .3)
+    }
+
+    .menu__item.is-active:hover {
+        background: #fff;
+    }
+
+    .menu__item--logout:hover {
+        background: #d46a6a;
+    }
+
+    /* Ikon di bilah atas, pensil, edit, hapus, dan tombol kembali */
+    .icon-btn:hover,
+    .icon-mini:hover,
+    .act:hover,
+    .back-btn:hover {
+        background: rgba(15, 118, 110, .18);
+    }
+
+    .act:hover,
+    .icon-mini:hover {
+        background: #fef3c7;
+    }
+
+    .act--del:hover {
+        background: #fee2e2;
+    }
+
+    /* Tombol di halaman Petunjuk */
+    .guide-btn:hover {
+        background: #ccfbf1;
+        border-color: #14b8a6;
+    }
+
+    .guide-btn[aria-pressed="true"]:hover {
+        background: var(--teal-side);
+    }
+
+    /* Kartu nama (Data Tiket dan Laporan) */
+    a.name-card:hover {
+        border-color: var(--primary);
+        background: #fff7ed;
+        transform: translateY(-2px);
+    }
+
+    /* Tombol "+" di bawah tabel dan tautan "Lihat Semua" */
+    .sheet-bar__add:hover {
+        background: var(--primary);
+    }
+
+    .panel__link:hover {
+        color: var(--primary);
+    }
+}
+
+
+/* Pengguna yang mematikan animasi di perangkatnya: tanpa gerakan */
+@media (prefers-reduced-motion: reduce) {
+
+    button,
+    .btn-add,
+    .btn-dl,
+    .menu__item,
+    .icon-btn,
+    .icon-mini,
+    .act,
+    .guide-btn,
+    .back-btn,
+    .name-card,
+    .sheet-bar__add,
+    .panel__link {
+        transition: none;
+    }
+
+    .btn-add:hover,
+    .btn-save:hover,
+    .btn-danger-sq:hover,
+    .btn-dl:hover,
+    a.name-card:hover {
+        transform: none;
+    }
+}
+
+/* Kartu profil di menu samping */
+.side-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .22);
+    color: #0b3b36;
+    text-decoration: none;
+    transition: background-color .2s ease, transform .2s ease;
+}
+
+.side-user:hover {
+    background: rgba(255, 255, 255, .34);
+    text-decoration: none;
+}
+
+.side-user__foto {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, .8);
+}
+
+.side-user__foto--kosong {
+    display: grid;
+    place-items: center;
+    background: #fff;
+    color: #0f766e;
+    font-weight: 700;
+}
+
+.side-user__teks {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+}
+
+.side-user__nama {
+    font-size: .85rem;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.side-user__peran {
+    font-size: .72rem;
+    opacity: .8;
+}
+
+.btn-danger-sq svg {
+    fill: #fff;
+}
+
+.btn-danger-sq:hover {
+    background: #dc2626;
+    transform: none;
+}
+
+.btn-danger-sq:hover svg {
+    fill: #fff;
+}
+
+/* Tombol + Tambah Tiket: hijau */
+.ticket-actions .btn-add {
+    background: #15803d;
+}
+
+.ticket-actions .btn-add:hover {
+    background: #166534;
+    box-shadow: 0 4px 10px rgba(21, 128, 61, .3);
+}
+
+/* ============ Menu titik tiga (pojok kanan atas) ============ */
+.topbar {
+    position: relative;
+    z-index: 40;
+}
+
+.menu-titik {
+    position: relative;
+}
+
+.menu-titik__tombol svg {
+    width: 26px;
+    height: 26px;
+}
+
+.menu-titik__isi {
+    --mp-bg: #ffffff;
+    --mp-teks: #1f2937;
+    --mp-redup: #6b7280;
+    --mp-garis: #e5e7eb;
+    --mp-hover: #f0fdfa;
+
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 50;
+    width: min(300px, calc(100vw - 24px));
+    padding: 8px;
+    border: 1px solid var(--mp-garis);
+    border-radius: 16px;
+    background: var(--mp-bg);
+    color: var(--mp-teks);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .22);
+
+    /* keadaan tertutup */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px) scale(.96);
+    transform-origin: top right;
+    transition: opacity .2s ease, transform .25s cubic-bezier(.2, .9, .3, 1.2), visibility 0s linear .25s;
+}
+
+.menu-titik.is-buka .menu-titik__isi {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: opacity .2s ease, transform .25s cubic-bezier(.2, .9, .3, 1.2), visibility 0s;
+}
+
+html[data-theme="dark"] .menu-titik__isi {
+    --mp-bg: #1c2331;
+    --mp-teks: #e7eaf1;
+    --mp-redup: #9aa3b5;
+    --mp-garis: #36405a;
+    --mp-hover: #242c3d;
+}
+
+/* Baris menu (foto-nama, link, tombol) */
+.menu-titik__kepala,
+.menu-titik__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--mp-teks);
+    font: inherit;
+    font-size: .85rem;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+
+.menu-titik__kepala:hover,
+.menu-titik__item:hover {
+    background: var(--mp-hover);
+    text-decoration: none;
+}
+
+.menu-titik__item svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: var(--mp-redup);
+}
+
+/* Foto dan nama di bagian atas */
+.menu-titik__kepala {
+    margin-bottom: 6px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--mp-garis);
+    border-radius: 10px 10px 0 0;
+}
+
+.menu-titik__foto {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ccfbf1;
+    color: #0f766e;
+    font-weight: 700;
+    object-fit: cover;
+}
+
+.menu-titik__nama {
+    min-width: 0;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Baris mode gelap: tulisan di kiri, saklar di kanan */
+.menu-titik__item--tema {
+    justify-content: space-between;
+    cursor: default;
+}
+
+.menu-titik__item--tema:hover {
+    background: transparent;
+}
+
+.menu-titik__label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+/* Tulisan dan ikon mengikuti mode yang sedang aktif */
+.menu-titik__label .tema-gelap {
+    display: none;
+}
+
+html[data-theme="dark"] .menu-titik__label .tema-terang {
+    display: none;
+}
+
+html[data-theme="dark"] .menu-titik__label .tema-gelap {
+    display: inline;
+}
+
+.menu-titik .tema-toggle {
+    gap: 8px;
+}
+
+.menu-titik .tema-toggle__ikon {
+    width: 22px;
+    height: 22px;
+}
+
+/* ============ Kotak "Tentang" ============ */
+.tentang {
+    max-width: 92vw;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.tentang::backdrop {
+    background: rgba(0, 0, 0, .5);
+    backdrop-filter: blur(3px);
+}
+
+.tentang__box {
+    width: 340px;
+    max-width: 100%;
+    padding: 28px 26px 24px;
+    border-radius: 20px;
+    background: #fff;
+    color: #1f2937;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+}
+
+html[data-theme="dark"] .tentang__box {
+    background: #1c2331;
+    color: #e7eaf1;
+}
+
+.tentang__logo {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 12px;
+    border-radius: 16px;
+    background: #ccfbf1;
+}
+
+.tentang__logo svg {
+    width: 30px;
+    height: 30px;
+    fill: #0f766e;
+}
+
+.tentang__judul {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.tentang__sub {
+    margin: 2px 0 14px;
+    font-size: .8rem;
+    opacity: .7;
+}
+
+.tentang__isi {
+    margin: 0;
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
+.tentang__info {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin: 18px 0 22px;
+}
+
+.tentang__info dt {
+    font-size: .7rem;
+    opacity: .6;
+}
+
+.tentang__info dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+}
+
+@keyframes tentang-masuk {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes tentang-pudar {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .tentang[open] .tentang__box {
+        animation: tentang-masuk .3s cubic-bezier(.2, .9, .3, 1.2);
+    }
+
+    .tentang[open]::backdrop {
+        animation: tentang-pudar .25s ease;
+    }
+}
+
+/* Matikan efek tarik-memantul, supaya tidak ada celah saat halaman ditarik */
+html,
+body {
+    overscroll-behavior: none;
+}
+
+/* Kalau celah tetap sempat terlihat, warnanya menyatu dengan latar halaman */
+html {
+    background: #f2fbf9;
+}
+
+html[data-theme="dark"] {
+    background: #131822;
+}

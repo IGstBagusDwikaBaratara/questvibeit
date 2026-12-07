@@ -1,0 +1,213 @@
+/* ============================================
+   LAYOUT: kerangka halaman
+   1) Halaman dengan menu samping (dashboard, daftar nama tiket)
+   2) Halaman polos (petunjuk, profil, form)
+   3) Halaman dengan bilah abu-abu (tabel tiket, notifikasi)
+   ============================================ */
+
+/* ---------- 1) Menu samping + area utama ---------- */
+.app {
+    display: flex;
+    min-height: 100vh;
+    overflow-x: clip; /* cegah isi meluber ke samping, tapi tidak bisa tergeser ditarik */
+}
+.main { flex: 1; min-width: 0; }
+
+/* Menu disembunyikan dengan margin-left negatif sebesar lebarnya.
+   Kelas "sidebar-open" di .app mengembalikan margin ke 0, jadi menu muncul dan isi tergeser. */
+.sidebar {
+    flex: 0 0 var(--sidebar-w);
+    width: var(--sidebar-w);
+    margin-left: calc(var(--sidebar-w) * -1);
+    transition: margin-left .5s cubic-bezier(.4, 0, .2, 1);
+
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    align-self: flex-start;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* profil, lalu menu, tersusun dari atas */
+    padding: 24px 14px 24px;
+    background: var(--teal-side);
+}
+.app.sidebar-open .sidebar { 
+    margin-left: 0; 
+}
+
+.menu { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 4px; 
+    
+}
+
+.sidebar > form {
+    margin-top: auto;
+}
+.menu__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #111;
+    font: inherit;
+    font-size: .85rem;
+    text-align: left;
+    cursor: pointer;
+}
+.menu__item svg { 
+    width: 22px;
+    height: 22px; 
+    fill: currentColor; 
+    flex: none; }
+.menu__item:hover { 
+    background: rgba(255, 255, 255, .22); 
+}
+.menu__item.is-active { 
+    background: rgba(255, 255, 255, .32); 
+    font-weight: 600; 
+}
+.menu__item--logout { 
+    color: var(--danger); 
+    font-weight: 500; 
+}
+
+/* Bilah atas abu-abu pada halaman bermenu */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 16px;
+    background: var(--topbar-bg);
+    border-bottom: 1px solid #b5b5b5;
+}
+.topbar__center { 
+    flex: 1; 
+    min-width: 0;
+    margin: 0 20px; } /* tempat kolom cari */
+.topbar__right { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+}
+.topbar__divider { 
+    width: 1px; 
+    height: 30px; 
+    background: #777; 
+}
+
+/* Tombol berisi ikon saja (menu, lonceng, akun) */
+.icon-btn {
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+}
+.icon-btn:hover { background: rgba(0, 0, 0, .08); }
+.icon-btn svg { width: 26px; height: 26px; fill: #111; }
+.icon-btn--avatar svg { width: 36px; height: 36px; }
+.topbar__photo { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+
+/* Lonceng + angka merah jumlah notifikasi belum dibaca */
+.icon-btn--bell { position: relative; }
+.badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: grid;
+    place-items: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #d32f2f;
+    color: #fff;
+    font-size: .65rem;
+    font-weight: 600;
+}
+
+/* Isi halaman */
+.content { padding: 20px 28px 40px; }
+.page-title { margin: 0; font-size: 1.5rem; font-weight: 600; }
+.page-subtitle { margin: 2px 0 24px; font-size: .85rem; }
+
+/* ---------- 2) Halaman polos: tombol kembali + kartu di tengah ---------- */
+.plain { position: relative; min-height: 100vh; padding: 72px 16px 40px; }
+
+/* Tombol kembali (ikon backspace) */
+.back-btn {
+    display: grid;
+    place-items: center;
+    padding: 6px;
+    border-radius: 10px;
+}
+.back-btn:hover { background: rgba(0, 0, 0, .08); }
+.back-btn svg { width: 34px; height: 34px; fill: #111; }
+.plain .back-btn { position: absolute; top: 16px; left: 16px; } /* melayang di pojok */
+
+/* Kartu putih berbingkai */
+.sheet {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 24px 28px 32px;
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+}
+.sheet--narrow { max-width: 360px; }
+.sheet__title { margin: 0 0 24px; text-align: center; font-size: 1.1rem; font-weight: 500; letter-spacing: .02em; }
+
+/* ---------- 3) Halaman dengan bilah abu-abu (tanpa menu samping) ---------- */
+body.halaman-bar,
+body.notif-page { min-height: 100vh; }
+
+.gbar,
+.notif-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 56px;
+    padding: 0 16px;
+    background: var(--topbar-bg);
+    border-bottom: 1px solid #b5b5b5;
+}
+.gbar__center,
+.notif-bar .topbar__center { flex: 1; min-width: 0; margin: 0; } /* tempat kolom cari */
+.bar-content { padding: 20px 24px 40px; }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 800px) {
+    /* Di layar kecil menu menimpa isi halaman, tidak mendorongnya */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 20;
+        margin-left: 0;
+        transform: translateX(-100%);
+        transition: margin-left .5s cubic-bezier(.4, 0, .2, 1);
+        box-shadow: 4px 0 12px rgba(0, 0, 0, .25);
+    }
+    .app.sidebar-open .sidebar { transform: translateX(0); }
+    .content { padding: 16px; }
+}
+@media (max-width: 600px) {
+    .bar-content { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sidebar { transition: none; }
+}

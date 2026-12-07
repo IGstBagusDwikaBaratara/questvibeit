@@ -1,0 +1,83 @@
+/* ============================================
+   AKUN: halaman Kelola Akun
+   Tabel punya nama kelas sendiri (akun-tbl), tidak berbagi dengan tabel tiket,
+   supaya lebar kolomnya tidak saling bentrok.
+   ============================================ */
+.akun-tbl {
+    width: 100%;
+    min-width: 760px;
+    /* layar lebih sempit = tabel bisa digeser ke samping */
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: .85rem;
+}
+
+.akun-tbl th,
+.akun-tbl td {
+    padding: 12px 10px;
+    border-right: 1px solid #cfcfcf;
+    border-bottom: 1px solid #cfcfcf;
+    text-align: center;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+    /* nama panjang turun ke baris berikutnya */
+}
+
+.akun-tbl th:last-child,
+.akun-tbl td:last-child {
+    border-right: 0;
+}
+
+.akun-tbl th {
+    background: #fafafa;
+    font-weight: 500;
+    font-size: .8rem;
+}
+
+/* Lebar kolom. Nama dan Username (kolom 2 dan 3) membagi sisa ruang. */
+.akun-tbl th:nth-child(1) {
+    width: 56px;
+}
+
+/* No */
+.akun-tbl th:nth-child(4) {
+    width: 170px;
+}
+
+/* Division */
+.akun-tbl th:nth-child(5) {
+    width: 150px;
+}
+
+/* Role */
+.akun-tbl th:nth-child(6) {
+    width: 100px;
+}
+
+/* Action */
+
+/* Dropdown Peran di dalam sel (memakai gaya .select-wrap dari components.css) */
+.akun-peran {
+    width: 118px;
+    margin: 0 auto;
+}
+
+.akun-peran .input--select {
+    height: 32px;
+    font-size: .8rem;
+}
+
+/* Ikon edit dan hapus berdampingan (gaya .act dari tiket.css) */
+.akun-aksi {
+    white-space: nowrap;
+}
+
+.akun-aksi form {
+    display: inline;
+}
+
+.akun-tbl__empty {
+    padding: 48px 12px !important;
+    color: #777;
+    border-bottom: 0 !important;
+}

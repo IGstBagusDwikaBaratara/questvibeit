@@ -1,0 +1,207 @@
+/* ============================================
+   PROFILE: halaman Petunjuk dan Profil
+   ============================================ */
+
+/* ---------- Petunjuk: 6 tombol dua kolom ---------- */
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 24px;
+}
+
+.guide-btn {
+    height: 44px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    font: inherit;
+    font-size: .8rem;
+    cursor: pointer;
+}
+
+.guide-btn:hover {
+    background: #f2f8f8;
+}
+
+.guide-btn[aria-pressed="true"] {
+    background: var(--teal-side);
+    border-color: var(--teal-side);
+    font-weight: 600;
+}
+
+.guide-note {
+    margin: 24px 0 0;
+    padding: 16px 18px;
+    min-height: 96px;
+    border: 1.5px dashed var(--line);
+    border-radius: 14px;
+    font-size: .85rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* ---------- Profil: lingkaran foto ---------- */
+.avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 8px;
+    padding: 0;
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
+    background: #eef6f6;
+    color: #17555c;
+    font: inherit;
+    font-size: 1.9rem;
+    font-weight: 600;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar--edit {
+    cursor: pointer;
+}
+
+.avatar--edit:hover {
+    border-color: var(--blue-btn);
+}
+
+.avatar--edit:focus-within {
+    outline: 3px solid #1e88e5;
+    outline-offset: 2px;
+}
+
+/* Ikon kamera kecil di pojok kanan bawah */
+.avatar__cam {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--blue-btn);
+}
+
+.avatar__cam svg {
+    width: 14px;
+    height: 14px;
+    fill: #fff;
+}
+
+.avatar-hint {
+    margin: 0 0 20px;
+    text-align: center;
+    font-size: .7rem;
+    color: #666;
+}
+
+.avatar-hint--error {
+    color: var(--danger-text);
+}
+
+.form-error--center {
+    margin: -12px 0 16px;
+    text-align: center;
+}
+
+@media (max-width: 420px) {
+    .guide-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Halaman Petunjuk: tampilan lebih lega dan jelas ---------- */
+.sheet.sheet--lebar {
+    max-width: 820px;
+}
+
+.sheet--lebar .sheet__title {
+    margin-bottom: 8px;
+}
+
+.guide-intro {
+    margin: 0 0 22px;
+    text-align: center;
+    font-size: .85rem;
+    opacity: .75;
+}
+
+/* 3 kolom di layar lebar, 2 kolom di HP */
+.guide-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px 16px;
+}
+
+@media (max-width: 600px) {
+    .guide-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+
+.guide-panel {
+    margin-top: 24px;
+    padding: 22px 24px;
+    border: 1.5px dashed var(--line);
+    border-radius: 14px;
+    font-size: .9rem;
+    line-height: 1.65;
+}
+
+.guide-panel[hidden] {
+    display: none;
+}
+
+.guide-panel__judul {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+}
+
+.guide-panel__ringkas {
+    margin: 0 0 6px;
+}
+
+.guide-panel__sub {
+    margin: 20px 0 8px;
+    font-size: .92rem;
+}
+
+.guide-panel__langkah {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.guide-panel__langkah li {
+    margin-bottom: 7px;
+    padding-left: 2px;
+}
+
+/* Kotak "Perlu diingat" */
+.guide-tips {
+    margin-top: 20px;
+    padding: 12px 16px;
+    border-left: 4px solid #f59e0b;
+    border-radius: 10px;
+    background: #fff7ed;
+    color: #7a4b00;
+    font-size: .85rem;
+}
+
+.guide-tips ul {
+    margin: 6px 0 0;
+    padding-left: 20px;
+}
+
+.guide-tips li {
+    margin-bottom: 4px;
+}

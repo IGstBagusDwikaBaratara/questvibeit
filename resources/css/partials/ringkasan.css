@@ -1,0 +1,272 @@
+/* ============================================
+   RINGKASAN: halaman Dashboard
+   (kartu angka dan panel New Tiket)
+   ============================================ */
+
+/* 4 kartu angka. auto-fit + minmax = 4 kolom di layar lebar, 2 kolom di HP */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    max-width: 960px;
+    margin-bottom: 28px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
+    text-align: center;
+}
+
+.stat svg {
+    width: 40px;
+    height: 40px;
+    fill: #111;
+}
+
+.stat__label {
+    font-size: .8rem;
+}
+
+.stat__value {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+/* Baris bawah. Sekarang 1 kolom (New Tiket).
+   Saat diagram ada, ganti menjadi: grid-template-columns: 1.6fr 1fr; */
+.dash-grid {
+    display: grid;
+    grid-template-columns: 0.8fr;
+    gap: 20px;
+    max-width: 960px;
+}
+
+.panel {
+    min-height: 260px;
+    padding: 16px 18px;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
+}
+
+.panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.panel__title {
+    margin: 0;
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+.panel__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--blue-link);
+    font-size: .8rem;
+}
+
+.panel__link:hover {
+    text-decoration: underline;
+}
+
+.panel__link svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+.panel__empty {
+    margin: 72px 0 0;
+    text-align: center;
+    color: #777;
+    font-size: .85rem;
+}
+
+.dash-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    max-width: none;
+}
+
+.grafik {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 260px;
+    margin-top: 12px;
+}
+
+.grafik__grid {
+    stroke: #d5e7e4;
+    stroke-width: 1;
+}
+
+.grafik__teks {
+    font-size: 11px;
+    fill: #555;
+}
+
+.grafik__garis {
+    fill: none;
+    stroke: #0d9488;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.grafik__titik {
+    fill: #fff;
+    stroke: #0d9488;
+    stroke-width: 2;
+}
+
+.grafik__titik:hover {
+    r: 5.5;
+    fill: #0d9488;
+}
+
+@media (max-width: 800px) {
+    .dash-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 4 kartu angka memenuhi lebar halaman */
+/* 4 kartu angka: lebar tiap kartu dibatasi, sama seperti di halaman Laporan */
+.stats {
+    max-width: none;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 190px));
+    justify-content: space-between;
+}
+
+.baru-tbl {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    font-size: .8rem;
+}
+
+.baru-tbl th {
+    padding: 8px 6px;
+    text-align: left;
+    font-weight: 500;
+    font-size: .72rem;
+    color: #666;
+    border-bottom: 1px solid #d5e7e4;
+}
+
+.baru-tbl td {
+    padding: 10px 6px;
+    border-bottom: 1px solid #eef3f2;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.baru-tbl tr:last-child td {
+    border-bottom: 0;
+}
+
+.baru-tbl a:hover {
+    color: var(--blue-link);
+    text-decoration: underline;
+}
+
+/* ----- Grafik versi React ----- */
+.grafik__hit {
+    fill: transparent;
+    cursor: pointer;
+}
+
+.grafik__pandu {
+    stroke: #0d9488;
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+    opacity: .6;
+}
+
+.grafik__titik {
+    transition: r .15s ease, fill .15s ease;
+}
+
+.grafik__titik--aktif {
+    fill: #0d9488;
+}
+
+.grafik__tip {
+    pointer-events: none;
+}
+
+.grafik__tip rect {
+    fill: #1f2937;
+}
+
+.grafik__tip text {
+    fill: #fff;
+    font-size: 11px;
+}
+
+.grafik__tip .grafik__tip-angka {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@keyframes grafik-gambar {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes grafik-pudar {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes grafik-titik {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Garis tergambar dari kiri ke kanan, area di bawahnya memudar menyusul */
+    .grafik__garis {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: grafik-gambar 1.4s cubic-bezier(.4, 0, .2, 1) .2s forwards;
+    }
+
+    .grafik__area {
+        animation: grafik-pudar 1s ease .9s backwards;
+    }
+
+    /* Titik muncul bergantian (jeda per titik diatur di komponen) */
+    .grafik__titik {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: grafik-titik .4s cubic-bezier(.2, .9, .3, 1.4) backwards;
+    }
+}

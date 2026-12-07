@@ -1,0 +1,402 @@
+/* ============================================
+   MODE GELAP: aktif saat <html data-theme="dark">
+   Dimuat paling akhir (setelah tema.css) supaya menimpa warna terang.
+   ============================================ */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --gl-bg: #131822;
+    --gl-card: #1c2331;
+    --gl-card-2: #242c3d;
+    --gl-text: #e7eaf1;
+    --gl-muted: #9aa3b5;
+
+    /* variabel lama yang sudah dipakai di CSS yang ada */
+    --line: #36405a;
+    --topbar-bg: #1a2130;
+    --blue-link: #60a5fa;
+}
+
+html[data-theme="dark"] {
+    & body {
+        background: var(--gl-bg);
+        color: var(--gl-text);
+    }
+
+    /* ----- Menu samping ----- */
+    & .sidebar {
+        background: linear-gradient(180deg, #181d76 0%, #181d76 100%);
+    }
+
+    & .menu__item {
+        color: #e8fffb;
+    }
+
+    & .menu__item.is-active {
+        background: rgba(255, 255, 255, .18);
+        color: #fff;
+        box-shadow: none;
+    }
+
+    & .menu__item.is-active:hover {
+        background: rgba(255, 255, 255, .24);
+    }
+
+    & .menu__item:hover {
+        background: rgba(255, 255, 255, .12);
+    }
+
+    & .menu__item--logout:hover {
+        background: rgba(255, 138, 138, .18);
+    }
+
+    & .menu__item--logout,
+    & .menu__item--logout:hover {
+        color: #ff9a9a;
+    }
+
+    & .side-user {
+        background: rgba(255, 255, 255, .12);
+        color: #e8fffb;
+    }
+
+    & .side-user:hover {
+        background: rgba(255, 255, 255, .2);
+    }
+
+    & .side-user__foto--kosong {
+        background: rgba(255, 255, 255, .85);
+        color: #0f766e;
+    }
+
+    /* ----- Bilah atas dan ikon ----- */
+    & .topbar,
+    & .gbar,
+    & .notif-bar {
+        border-bottom-color: var(--line);
+    }
+
+    & .topbar__divider {
+        background: var(--gl-muted);
+    }
+
+    & .icon-btn svg,
+    & .search svg,
+    & .back-btn svg,
+    & .gbar .back-btn svg {
+        fill: var(--gl-text);
+    }
+
+    & .act svg,
+    & .icon-mini svg {
+        fill: #fbbf24;
+    }
+
+    & .act--del svg {
+        fill: #ff6b6b;
+    }
+
+    & .icon-btn:hover,
+    & .back-btn:hover {
+        background: rgba(255, 255, 255, .1);
+    }
+
+    & .act:hover,
+    & .icon-mini:hover {
+        background: rgba(251, 191, 36, .15);
+    }
+
+    & .icon-btn:hover,
+    & .icon-mini:hover,
+    & .act:hover,
+    & .back-btn:hover {
+        background: rgba(255, 255, 255, .1);
+    }
+
+    & .notif-bar__bell {
+        fill: var(--gl-muted);
+    }
+
+    /* ----- Kartu dan permukaan ----- */
+    & .panel,
+    & .name-card,
+    & .sheet,
+    & .table-card,
+    & .stat,
+    & .notif-item,
+    & .guide-btn,
+    & .sheet-bar__tab {
+        background: var(--gl-card);
+        color: var(--gl-text);
+    }
+
+    & .panel,
+    & .name-card,
+    & .sheet,
+    & .table-card,
+    & .stat {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+    }
+
+    & .stat {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, .35), inset 0 4px 0 var(--aksen, transparent);
+    }
+
+    & .sheet-bar {
+        background: var(--gl-card-2);
+    }
+
+    & .notif-item.is-new {
+        background: #17323a;
+        border-color: var(--teal-side);
+    }
+
+    & .avatar {
+        background: var(--gl-card-2);
+        color: var(--gl-text);
+    }
+
+    & .guide-note {
+        color: var(--gl-text);
+    }
+
+    /* ----- Isian ----- */
+    & .input,
+    & .search,
+    & .periode input[type="date"] {
+        background: var(--gl-card-2);
+        color: var(--gl-text);
+    }
+
+    & .search input {
+        color: var(--gl-text);
+    }
+
+    & .input:disabled {
+        background: var(--gl-card);
+        color: var(--gl-muted);
+    }
+
+    & .input--file::file-selector-button {
+        background: var(--gl-card);
+        color: var(--gl-text);
+    }
+
+    & .select-wrap__icon {
+        fill: var(--gl-muted);
+    }
+
+    & .input:focus,
+    & .search:focus-within {
+        border-color: #2dd4bf;
+    }
+
+    /* ----- Tabel ----- */
+    & .tbl th,
+    & .akun-tbl th {
+        background: var(--gl-card-2);
+    }
+
+    & .tbl th,
+    & .tbl td,
+    & .akun-tbl th,
+    & .akun-tbl td {
+        border-color: var(--line);
+    }
+
+    & .baru-tbl th {
+        color: var(--gl-muted);
+        border-bottom-color: var(--line);
+    }
+
+    & .baru-tbl td {
+        border-bottom-color: var(--line);
+    }
+
+    & .thumb {
+        border-color: var(--line);
+    }
+
+    & .status-select,
+    & .status-tgl {
+        background: var(--gl-card-2);
+        color: var(--gl-text);
+        border-color: var(--line);
+    }
+
+    & .status-select--proses {
+        background: #3a2f12;
+        color: #fcd34d;
+        border-color: #6b5316;
+    }
+
+    & .status-select--selesai {
+        background: #12301f;
+        color: #8fd9a0;
+        border-color: #1f5a37;
+    }
+
+    & .status-tgl-wrap {
+        color: var(--gl-muted);
+    }
+
+    /* ----- Teks redup ----- */
+    & .panel__empty,
+    & .panel__note,
+    & .name-hint,
+    & .name-empty,
+    & .tbl .tbl__empty,
+    & .akun-tbl__empty,
+    & .notif-empty,
+    & .notif-item__time,
+    & .lap-filter,
+    & .pembuat,
+    & .avatar-hint,
+    & .bars__num,
+    & .legend__num,
+    & .pie-info {
+        color: var(--gl-muted);
+    }
+
+    /* ----- Grafik dan diagram ----- */
+    & .grafik__grid {
+        stroke: var(--line);
+    }
+
+    & .grafik__teks {
+        fill: var(--gl-muted);
+    }
+
+    & .grafik__titik {
+        fill: var(--gl-card);
+    }
+
+    & .bars__track {
+        background: var(--gl-card-2);
+    }
+
+    & .bars__row--aktif {
+        background: var(--gl-card-2);
+    }
+
+    & .bars__row--aktif .bars__num {
+        color: var(--gl-text);
+    }
+
+    & .legend li.legend__item--aktif {
+        background: var(--gl-card-2);
+    }
+
+    & .pie-svg__irisan {
+        stroke: var(--gl-card);
+    }
+
+    & .pie {
+        background: var(--gl-card-2);
+    }
+
+    /* ----- Hover (menimpa warna terang di tema.css) ----- */
+    & a.name-card:hover {
+        background: var(--gl-card-2);
+    }
+
+    & .guide-btn:hover {
+        background: var(--gl-card-2);
+        border-color: #2dd4bf;
+    }
+
+    & .guide-btn[aria-pressed="true"] {
+        background: #0f766e;
+        border-color: #2dd4bf;
+        color: #fff;
+    }
+
+    & .act--del:hover {
+        background: rgba(255, 107, 107, .18);
+    }
+
+    & .sheet-bar__add {
+        background: #0b0f17;
+    }
+
+    & .sheet-bar__add:hover {
+        background: #000;
+    }
+
+    & .btn-cancel:hover {
+        background: rgba(255, 255, 255, .08);
+    }
+
+    /* ----- Pesan ----- */
+    & .notice {
+        background: #12301f;
+        color: #8fd9a0;
+    }
+
+    & .notice--error {
+        background: #3a1a1a;
+        color: #ff9e9e;
+
+        & .guide-tips {
+            background: #3a2f12;
+            color: #fde68a;
+        }
+
+        & .guide-intro {
+            color: var(--gl-muted);
+            opacity: 1;
+        }
+    }
+
+    & .lap-tab {
+        background: var(--gl-card-2);
+    }
+
+    & .lap-tab__item {
+        color: var(--gl-muted);
+    }
+
+    & .lap-tab__item:hover {
+        color: var(--gl-text);
+        background: rgba(255, 255, 255, .08);
+    }
+
+    & .lap-tab__item.is-aktif {
+        background: var(--gl-card);
+        color: #5eead4;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, .4);
+    }
+
+    & .lap-tab__item--kendala.is-aktif {
+        color: #fb923c;
+    }
+}
+
+/* Perpindahan warna halus saat tema diganti */
+body,
+.topbar,
+.panel,
+.name-card,
+.sheet,
+.table-card,
+.stat,
+.input,
+.search {
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body,
+    .topbar,
+    .panel,
+    .name-card,
+    .sheet,
+    .table-card,
+    .stat,
+    .input,
+    .search {
+        transition: none;
+    }
+}

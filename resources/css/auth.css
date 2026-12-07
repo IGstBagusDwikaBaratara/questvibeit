@@ -1,0 +1,585 @@
+/* ============================================
+   VARIABEL WARNA
+   Dipakai ulang di seluruh file lewat var(--nama).
+   Mau ganti warna tema? Cukup ubah di sini.
+   ============================================ */
+:root {
+    --teal: #338b93;
+    /* warna panel hotel & bilah atas */
+    --teal-dark: #17555c;
+    /* teal gelap */
+    --blue-title: #3a8fc4;
+    /* judul "LOGIN ACCOUNT" */
+    --blue-btn: #2b6a99;
+    /* tombol */
+    --blue-link: #1e88e5;
+    /* tautan Register / Login */
+    --line: #9a9a9a;
+    /* garis tepi input */
+    --danger: #da4f45f8;
+    /* pesan error */
+    --blue-title: #0f766e;
+    --blue-btn: #22aa8ff4;
+    --blue-link: #2563eb;
+}
+
+/* Hitung lebar elemen sudah termasuk padding & border (lebih mudah diatur) */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: #111;
+    background: #fff;
+}
+
+a {
+    color: var(--blue-link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Garis biru di sekitar elemen saat dipilih dengan keyboard (aksesibilitas) */
+:focus-visible {
+    outline: 3px solid #8cc7ff;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   HALAMAN LOGIN
+   ============================================ */
+
+/* Dua kolom berdampingan: gambar kiri, form kanan */
+.login {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Kolom kiri (gambar hotel), lebar 46% */
+.login__hero {
+    flex: 0 0 46%;
+    position: relative;
+    background: var(--teal);
+    display: flex;
+    align-items: flex-end;
+    /* teks diletakkan di bagian bawah */
+    overflow: clip;
+    /* memotong yang meluber, tapi tidak bisa tergeser ditarik */
+    user-select: none;
+    /* gambar dan tulisan di sini tidak perlu bisa diblok */
+}
+
+/* SVG hotel memenuhi seluruh kolom */
+.login__hero>svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Lapisan gradasi gelap di bawah agar teks putih mudah dibaca */
+.login__hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(23, 85, 92, .85), transparent 45%);
+}
+
+/* z-index: 1 supaya teks berada di atas lapisan gradasi */
+.login__hero-text {
+    position: relative;
+    z-index: 1;
+    padding: 40px 44px;
+    color: #fff;
+}
+
+.login__hero-text h2 {
+    margin: 0 0 6px;
+    font-size: 1.9rem;
+    font-weight: 500;
+}
+
+.login__hero-text p {
+    margin: 0;
+    max-width: 32ch;
+    font-size: .95rem;
+    opacity: .92;
+}
+
+/* Kolom kanan: form diletakkan di tengah */
+.login__panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+}
+
+.login__form {
+    width: 100%;
+    max-width: 320px;
+}
+
+.title {
+    margin: 0 0 6px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--blue-title);
+}
+
+.subtitle {
+    margin: 0 0 22px;
+    font-size: .85rem;
+    font-weight: 500;
+}
+
+/* ============================================
+   INPUT BERBENTUK PIL (sudut bulat penuh)
+   ============================================ */
+.field {
+    margin-bottom: 18px;
+}
+
+/* Dipakai di halaman login: kotak berisi ikon + input */
+.pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 40px;
+    padding: 0 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    /* nilai besar = ujung membulat sempurna */
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+
+/* Garis tepi berubah biru saat salah satu isinya sedang diketik */
+.pill:focus-within {
+    border-color: var(--blue-btn);
+}
+
+/* Input di dalam pil dibuat polos, karena bingkainya sudah ada di .pill */
+.pill input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    font-size: .85rem;
+}
+
+.pill input::placeholder {
+    color: #8a8a8a;
+}
+
+/* Garis tepi merah saat kolom bermasalah (class ditambahkan oleh @error di Blade) */
+.pill--error {
+    border-color: var(--danger);
+}
+
+/* Dipakai di halaman register: input langsung berbentuk pil */
+input.pill--input {
+    display: block;
+    font: inherit;
+    font-size: .9rem;
+}
+
+input.pill--input:focus {
+    outline: 0;
+    border-color: var(--blue-btn);
+}
+
+.icon {
+    width: 16px;
+    height: 16px;
+    fill: #111;
+    flex: none;
+}
+
+.error {
+    margin: 6px 14px 0;
+    font-size: .75rem;
+    color: var(--danger);
+}
+
+/* Kotak pesan sukses (hijau) */
+.alert {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: .8rem;
+    margin-bottom: 18px;
+}
+
+.alert--ok {
+    background: #e3f4ea;
+    color: #1b6b3a;
+}
+
+/* ============================================
+   TOMBOL
+   ============================================ */
+.btn {
+    display: block;
+    margin: 28px auto 16px;
+    /* auto kiri-kanan = tombol di tengah */
+    min-width: 120px;
+    height: 38px;
+    padding: 0 28px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--blue-btn);
+    color: #fff;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #235a85;
+}
+
+/* Varian tombol kecil (dipakai untuk Logout) */
+.btn--small {
+    margin: 0;
+    height: 32px;
+    min-width: 0;
+    padding: 0 18px;
+}
+
+/* Teks "Didn't have an account?" / "Already Have an Account?" */
+.switch {
+    margin: 0;
+    text-align: center;
+    font-size: .75rem;
+}
+
+/* ============================================
+   HALAMAN REGISTER
+   ============================================ */
+.page-register {
+    background: #f4f4f4;
+}
+
+/* Kartu form diletakkan tepat di tengah layar */
+.register {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+}
+
+/* Kartu putih dengan sudut bulat dan bayangan */
+.card {
+    width: 100%;
+    max-width: 380px;
+    padding: 28px 28px 22px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .18);
+}
+
+.card__title {
+    margin: 0 0 26px;
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: .02em;
+}
+
+.card .field label {
+    display: block;
+    margin: 0 0 6px 2px;
+    font-size: .8rem;
+    font-weight: 500;
+}
+
+.card .btn {
+    margin-top: 24px;
+    margin-bottom: 10px;
+}
+
+/* ============================================
+   DASHBOARD SEMENTARA
+   ============================================ */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 28px;
+    background: var(--teal);
+    color: #fff;
+}
+
+.topbar .btn--small {
+    background: #fff;
+    color: var(--teal-dark);
+}
+
+.dash {
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.dash h1 {
+    margin: 0 0 6px;
+    font-weight: 600;
+}
+
+/* Kotak berbingkai putus-putus sebagai penanda "belum ada isi" */
+.dash__empty {
+    margin-top: 28px;
+    padding: 24px;
+    border: 1.5px dashed var(--line);
+    border-radius: 16px;
+    color: #555;
+    font-size: .9rem;
+}
+
+/* ============================================
+   RESPONSIF
+   Aturan di bawah hanya berlaku di layar selebar 800px atau kurang (HP/tablet)
+   ============================================ */
+@media (max-width: 800px) {
+    .login {
+        flex-direction: column;
+    }
+
+    /* susun atas-bawah, bukan kiri-kanan */
+    .login__hero {
+        flex: 0 0 220px;
+    }
+
+    /* gambar hotel jadi banner setinggi 220px */
+    .login__hero-text {
+        padding: 24px;
+    }
+
+    .login__hero-text h2 {
+        font-size: 1.4rem;
+    }
+
+    .login__panel {
+        align-items: flex-start;
+        padding-top: 36px;
+    }
+}
+
+.btn {
+    transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.btn:hover {
+    background: #1b8569;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(194, 65, 12, .3);
+}
+
+.switch a:hover {
+    color: #1d4ed8;
+}
+
+/* ============================================
+   ANIMASI: Login dan Register
+   ============================================ */
+
+@keyframes auth-naik {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes auth-pudar {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes auth-kartu {
+    from {
+        opacity: 0;
+        transform: translateY(28px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes auth-zoom {
+    from {
+        opacity: 0;
+        transform: scale(1.12);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes auth-melayang {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes auth-goyang {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-6px);
+    }
+
+    40% {
+        transform: translateX(6px);
+    }
+
+    60% {
+        transform: translateX(-4px);
+    }
+
+    80% {
+        transform: translateX(3px);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* ----- Login: gambar hotel membesar pelan, matahari melayang, teks naik ----- */
+    .login__hero>svg {
+        animation: auth-zoom 1.6s cubic-bezier(.2, .7, .2, 1) backwards;
+    }
+
+    .login__hero svg circle {
+        animation: auth-melayang 7s ease-in-out 1.6s infinite;
+    }
+
+    .login__hero-text {
+        animation: auth-naik .9s ease .5s backwards;
+    }
+
+    /* ----- Isi form muncul bergantian dari atas ke bawah ----- */
+    .title,
+    .card__title {
+        animation: auth-naik .6s ease .15s backwards;
+    }
+
+    .subtitle {
+        animation: auth-naik .6s ease .22s backwards;
+    }
+
+    .alert {
+        animation: auth-naik .5s ease .28s backwards;
+    }
+
+    .field:has(input[name="name"]) {
+        animation: auth-naik .55s ease .26s backwards;
+    }
+
+    .field:has(input[name="username"]) {
+        animation: auth-naik .55s ease .32s backwards;
+    }
+
+    .field:has(input[name="password"]) {
+        animation: auth-naik .55s ease .40s backwards;
+    }
+
+    .field:has(input[name="password_confirmation"]) {
+        animation: auth-naik .55s ease .48s backwards;
+    }
+
+    .btn {
+        animation: auth-naik .55s ease .56s backwards;
+    }
+
+    .switch {
+        animation: auth-pudar .6s ease .66s backwards;
+    }
+
+    /* ----- Register: kartu naik sambil membesar sedikit ----- */
+    .card {
+        animation: auth-kartu .7s cubic-bezier(.2, .8, .2, 1) backwards;
+    }
+
+    /* ----- Kolom isian: menyala dan terangkat sedikit saat diketik ----- */
+    .pill {
+        transition: border-color .2s ease, box-shadow .25s ease, transform .2s ease;
+    }
+
+    .pill:focus-within,
+    input.pill--input:focus {
+        box-shadow: 0 0 0 4px rgba(194, 65, 12, .16), 0 1px 3px rgba(0, 0, 0, .12);
+        transform: translateY(-1px);
+    }
+
+    /* ----- Salah isi: kolom bergoyang sekali, pesan error memudar masuk ----- */
+    .pill--error {
+        animation: auth-goyang .45s ease;
+    }
+
+    .error {
+        animation: auth-naik .35s ease;
+    }
+
+    /* ----- Tombol ditekan mengecil sedikit ----- */
+    .btn:active {
+        transform: scale(.97);
+    }
+}
+
+/* ----- Perpindahan halaman (Login, Register, Dashboard) memudar halus ----- */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-group(root) {
+    animation-duration: .3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+/* Halaman tidak bisa tergeser ke samping saat ditarik */
+html,
+body {
+    overflow-x: clip;
+}

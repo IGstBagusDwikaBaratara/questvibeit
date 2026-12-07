@@ -1,0 +1,55 @@
+/* ============================================
+   KONFIRMASI HAPUS: layar gelap penuh
+   ============================================ */
+
+/* Dialog dibuat memenuhi layar dengan latar hitam pekat.
+   display: grid hanya saat terbuka ([open]), kalau tidak dialog tertutup akan ikut tampil. */
+.konfirmasi {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, .88);
+    color: #fff;
+}
+.konfirmasi[open] { display: grid; place-items: center; }
+.konfirmasi::backdrop { background: rgba(0, 0, 0, .88); }
+
+.konfirmasi__box { width: min(560px, 92vw); padding: 24px; text-align: center; }
+
+.konfirmasi__tanya {
+    margin: 0;
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    font-weight: 400;
+    line-height: 1.4;
+}
+.konfirmasi__detail {
+    margin: 12px 0 0;
+    font-size: .85rem;
+    color: rgba(255, 255, 255, .7);
+}
+
+/* SERIUS di kiri, TIDAK di kanan */
+.konfirmasi__aksi {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 48px;
+}
+.konfirmasi__btn {
+    padding: 10px 28px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    cursor: pointer;
+}
+.konfirmasi__btn:hover { background: rgba(255, 255, 255, .1); }
+.konfirmasi__btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.konfirmasi__btn--ya    { color: #8fd9a0; }  /* hijau */
+.konfirmasi__btn--tidak { color: #ff9e9e; }  /* merah muda */

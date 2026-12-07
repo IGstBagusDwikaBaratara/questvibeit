@@ -1,0 +1,77 @@
+/* ============================================
+   KONFIRMASI LOGOUT: layar abu-abu penuh
+   Nama kelas sendiri (logout-dlg), tidak berbagi dengan konfirmasi hapus.
+   ============================================ */
+
+/* display: grid hanya saat terbuka ([open]), kalau tidak dialog tertutup akan ikut tampil */
+.logout-dlg {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: #5e6262;
+    color: #fff;
+}
+
+.logout-dlg[open] {
+    display: grid;
+    place-items: center;
+}
+
+.logout-dlg::backdrop {
+    background: #5e6262;
+}
+
+.logout-dlg__box {
+    width: min(560px, 92vw);
+    padding: 24px;
+    text-align: center;
+}
+
+.logout-dlg__tanya {
+    margin: 0;
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* Yes di kiri, No di kanan */
+.logout-dlg__aksi {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 48px;
+}
+
+.logout-dlg__btn {
+    padding: 10px 28px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.logout-dlg__btn:hover {
+    background: rgba(255, 255, 255, .12);
+}
+
+.logout-dlg__btn:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* Warna dibuat agak terang supaya tetap terbaca di atas abu-abu */
+.logout-dlg__btn--ya {
+    color: #b6f2c4;
+}
+
+/* hijau */
+.logout-dlg__btn--tidak {
+    color: #ffc4c4;
+}
+
+/* merah */
